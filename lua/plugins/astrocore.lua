@@ -48,6 +48,8 @@ return {
         ["<C-z>"] = { "u", desc = "Undo" },
         ["<C-y>"] = { "<C-r>", desc = "Redo" },
         ["<Leader>a"] = { "ggVG", desc = "Select all" },
+        ["<C-e>"] = { "A", desc = "End of line and insert" },
+        ["<C-a>"] = { "I", desc = "Start of line and insert" },
         ["<Esc>"] = { "<Cmd>nohlsearch<CR><Esc>", desc = "Clear search highlight" },
         ["<C-g>"] = {
           function()
