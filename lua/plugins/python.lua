@@ -24,9 +24,21 @@ return {
   opts = {
     handlers = {
       pyrefly = false,
-      ty = false,
     },
     config = {
+      -- basedpyright never suggests importing from a package you haven't
+      -- imported yet. ty does, so it runs for completion only: no diagnostics,
+      -- hover or anything else that would duplicate basedpyright.
+      ty = {
+        settings = { ty = { diagnosticMode = "off" } },
+        handlers = { ["textDocument/publishDiagnostics"] = function() end },
+        on_init = function(client)
+          local keep = { completionProvider = true, textDocumentSync = true, positionEncoding = true, workspace = true }
+          for capability in pairs(client.server_capabilities) do
+            if not keep[capability] then client.server_capabilities[capability] = nil end
+          end
+        end,
+      },
       ruff = {
         init_options = {
           settings = {
