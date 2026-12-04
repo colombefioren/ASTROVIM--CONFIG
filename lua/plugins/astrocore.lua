@@ -134,6 +134,18 @@ return {
         ["<A-k>"] = { ":m '<-2<CR>gv=gv", desc = "Move selection up" },
       },
       o = {
+        -- Pausing after `y`, `d` or `c` made the following `s` start a flash jump
+        -- instead of a surround command. Restart the surround command in that case.
+        ["s"] = {
+          function()
+            local operator = vim.v.operator
+            if operator == "y" or operator == "d" or operator == "c" then return "<Esc>" .. operator .. "s" end
+            return "<Cmd>lua require('flash').jump()<CR>"
+          end,
+          expr = true,
+          remap = true,
+          desc = "Surround after y/d/c, otherwise flash jump",
+        },
         ["H"] = { "^", desc = "Start of line" },
         ["L"] = { "$", desc = "End of line" },
       },
