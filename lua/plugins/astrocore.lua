@@ -28,6 +28,8 @@ return {
   "AstroNvim/astrocore",
   ---@type AstroCoreOpts
   opts = {
+    -- never move the working directory behind my back (the file tree follows it)
+    rooter = { enabled = false },
     mappings = {
       -- Delete never touches the clipboard. `y` copies, `X` cuts, `d`/`c`/`x` just remove.
       n = {
