@@ -99,6 +99,10 @@ return {
         ["<A-k>"] = { "<Cmd>m .-2<CR><C-o>==", desc = "Move line up" },
       },
       x = {
+        -- Shift is often still held right after `V`: without these, `K` ran a
+        -- manual lookup on the selection and `J` joined the selected lines
+        ["J"] = { "j", desc = "Extend selection down" },
+        ["K"] = { "k", desc = "Extend selection up" },
         ["d"] = { '"_d', desc = "Delete (keep clipboard)" },
         ["D"] = { '"_D', desc = "Delete lines (keep clipboard)" },
         ["c"] = { '"_c', desc = "Change (keep clipboard)" },
