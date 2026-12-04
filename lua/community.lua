@@ -11,4 +11,5 @@ return {
   { import = "astrocommunity.motion.mini-ai" },
 
   { import = "astrocommunity.recipes.heirline-vscode-winbar" },
+  { import = "astrocommunity.editing-support.rainbow-delimiters-nvim" },
 }
