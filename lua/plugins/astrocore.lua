@@ -28,6 +28,17 @@ return {
   "AstroNvim/astrocore",
   ---@type AstroCoreOpts
   opts = {
+    options = {
+      opt = {
+        scrolloff = 8, -- keep context visible above and below the cursor
+        sidescrolloff = 8,
+      },
+    },
+    diagnostics = {
+      virtual_text = { prefix = "●", spacing = 4 },
+      float = { border = "rounded", source = true },
+      severity_sort = true,
+    },
     -- never move the working directory behind my back (the file tree follows it)
     rooter = { enabled = false },
     mappings = {
