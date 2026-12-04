@@ -4,10 +4,4 @@ return {
     event = "VeryLazy",
     opts = {},
   },
-
-  {
-    "stevearc/dressing.nvim",
-    event = "VeryLazy",
-    opts = {},
-  },
 }
