@@ -44,6 +44,8 @@ return {
     mappings = {
       -- Delete never touches the clipboard. `y` copies, `X` cuts, `d`/`c`/`x` just remove.
       n = {
+        ["<A-o>"] = { "]<Space>", remap = true, desc = "Empty line below" },
+        ["<A-O>"] = { "[<Space>", remap = true, desc = "Empty line above" },
         ["d"] = { '"_d', desc = "Delete (keep clipboard)" },
         ["dd"] = { '"_dd', desc = "Delete line (keep clipboard)" },
         ["D"] = { '"_D', desc = "Delete to end of line (keep clipboard)" },
@@ -88,6 +90,8 @@ return {
         ["<BS>"] = { "<C-^>", desc = "Last buffer" },
       },
       i = {
+        ["<A-o>"] = { "<C-o>]<Space>", remap = true, desc = "Empty line below" },
+        ["<A-O>"] = { "<C-o>[<Space>", remap = true, desc = "Empty line above" },
         -- Stay in insert mode for the common jumps
         ["<C-c>"] = { "<Esc>", desc = "Leave insert mode" },
         ["<C-e>"] = { "<End>", desc = "End of line" },
