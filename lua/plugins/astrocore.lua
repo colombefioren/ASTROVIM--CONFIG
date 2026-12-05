@@ -23,6 +23,24 @@ local function autosave(bufnr)
   end, 800)
 end
 
+-- AstroNvim keeps "the current buffer" when closing the others. With the cursor in
+-- the file tree or a terminal that is not a file, so every file got closed.
+local function close_other_files()
+  local function is_file(win)
+    return win ~= 0 and vim.tbl_contains(vim.t.bufs, vim.api.nvim_win_get_buf(win))
+  end
+  local candidates = { vim.api.nvim_get_current_win(), vim.fn.win_getid(vim.fn.winnr "#") }
+  vim.list_extend(candidates, vim.api.nvim_tabpage_list_wins(0))
+  for _, win in ipairs(candidates) do
+    if is_file(win) then
+      vim.api.nvim_set_current_win(win)
+      require("astrocore.buffer").close_all(true)
+      return
+    end
+  end
+  vim.notify("No open file to keep", vim.log.levels.WARN)
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -47,6 +65,7 @@ return {
         ["<A-w>"] = { "<C-\\><C-n><C-w>w", desc = "Switch to the other window" },
       },
       n = {
+        ["<Leader>bc"] = { close_other_files, desc = "Close all other files" },
         ["<A-w>"] = { "<C-w>w", desc = "Switch to the other window" },
         ["<A-o>"] = { "]<Space>", remap = true, desc = "Empty line below" },
         ["<A-O>"] = { "[<Space>", remap = true, desc = "Empty line above" },
