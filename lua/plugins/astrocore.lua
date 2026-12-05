@@ -43,7 +43,11 @@ return {
     rooter = { enabled = false },
     mappings = {
       -- Delete never touches the clipboard. `y` copies, `X` cuts, `d`/`c`/`x` just remove.
+      t = {
+        ["<A-w>"] = { "<C-\\><C-n><C-w>w", desc = "Switch to the other window" },
+      },
       n = {
+        ["<A-w>"] = { "<C-w>w", desc = "Switch to the other window" },
         ["<A-o>"] = { "]<Space>", remap = true, desc = "Empty line below" },
         ["<A-O>"] = { "[<Space>", remap = true, desc = "Empty line above" },
         ["d"] = { '"_d', desc = "Delete (keep clipboard)" },
@@ -90,6 +94,7 @@ return {
         ["<BS>"] = { "<C-^>", desc = "Last buffer" },
       },
       i = {
+        ["<A-w>"] = { "<Esc><C-w>w", desc = "Switch to the other window" },
         ["<A-o>"] = { "<C-o>]<Space>", remap = true, desc = "Empty line below" },
         ["<A-O>"] = { "<C-o>[<Space>", remap = true, desc = "Empty line above" },
         -- Stay in insert mode for the common jumps
@@ -114,6 +119,7 @@ return {
         ["<A-k>"] = { "<Cmd>m .-2<CR><C-o>==", desc = "Move line up" },
       },
       x = {
+        ["<A-w>"] = { "<Esc><C-w>w", desc = "Switch to the other window" },
         -- Shift is often still held right after `V`: without these, `K` ran a
         -- manual lookup on the selection and `J` joined the selected lines
         ["J"] = { "j", desc = "Extend selection down" },
