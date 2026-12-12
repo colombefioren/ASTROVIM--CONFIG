@@ -95,6 +95,12 @@ return {
     mappings = {
       -- Delete never touches the clipboard. `y` copies, `X` cuts, `d`/`c`/`x` just remove.
       t = {
+        -- resize the terminal split without leaving terminal mode
+        ["<C-Up>"] = { function() require("smart-splits").resize_up() end, desc = "Resize split up (taller terminal)" },
+        ["<C-Down>"] = {
+          function() require("smart-splits").resize_down() end,
+          desc = "Resize split down (shorter terminal)",
+        },
         ["<A-w>"] = { switch_window, desc = "Switch to the other window" },
         ["<F7>"] = { toggle_terminal, desc = "Toggle terminal" },
         ["<C-'>"] = { toggle_terminal, desc = "Toggle terminal" },
