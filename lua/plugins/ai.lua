@@ -24,21 +24,23 @@ return {
       --   export FREEINFERENCE_API_KEY=your-key-here
       return {
         adapters = {
-          freeinference = function()
-            return require("codecompanion.adapters").extend("openai_compatible", {
-              env = {
-                url = "https://freeinference.org",
-                api_key = "FREEINFERENCE_API_KEY",
-              },
-              schema = {
-                model = {
-                  default = "glm-5.3-flash",
+          http = {
+            freeinference = function()
+              return require("codecompanion.adapters").extend("openai_compatible", {
+                env = {
+                  url = "https://freeinference.org",
+                  api_key = "FREEINFERENCE_API_KEY",
                 },
-              },
-            })
-          end,
+                schema = {
+                  model = {
+                    default = "glm-5.3-flash",
+                  },
+                },
+              })
+            end,
+          },
         },
-        strategies = {
+        interactions = {
           chat = {
             adapter = "freeinference",
           },
