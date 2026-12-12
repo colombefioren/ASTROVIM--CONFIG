@@ -26,9 +26,7 @@ end
 -- AstroNvim keeps "the current buffer" when closing the others. With the cursor in
 -- the file tree or a terminal that is not a file, so every file got closed.
 local function close_other_files()
-  local function is_file(win)
-    return win ~= 0 and vim.tbl_contains(vim.t.bufs, vim.api.nvim_win_get_buf(win))
-  end
+  local function is_file(win) return win ~= 0 and vim.tbl_contains(vim.t.bufs, vim.api.nvim_win_get_buf(win)) end
   local candidates = { vim.api.nvim_get_current_win(), vim.fn.win_getid(vim.fn.winnr "#") }
   vim.list_extend(candidates, vim.api.nvim_tabpage_list_wins(0))
   for _, win in ipairs(candidates) do
@@ -39,6 +37,41 @@ local function close_other_files()
     end
   end
   vim.notify("No open file to keep", vim.log.levels.WARN)
+end
+
+-- Zen mode is a fullscreen float, so terminal splits opened while it is on end up
+-- hidden behind it. In zen mode terminals open as floats above it instead.
+local function zen_open()
+  local ok, snacks = pcall(require, "snacks")
+  return ok and snacks.zen.win ~= nil and snacks.zen.win:valid()
+end
+
+local function toggle_terminal()
+  local count = vim.v.count
+  vim.cmd((count > 0 and count or "") .. "ToggleTerm" .. (zen_open() and " direction=float" or ""))
+end
+
+-- Move to the next window. In zen mode switch between the zen window and the terminal
+-- instead, since the windows underneath are hidden.
+local switch_window
+function switch_window()
+  -- leave insert/terminal mode first, then move once that has taken effect
+  if vim.fn.mode():match "^[it]" then
+    vim.cmd "stopinsert"
+    vim.schedule(switch_window)
+    return
+  end
+  if not zen_open() then
+    vim.cmd "wincmd w"
+    return
+  end
+  -- A floating terminal closes when it loses focus, so jumping to the file hides it
+  -- and jumping back reopens it.
+  if vim.bo.buftype == "terminal" then
+    vim.api.nvim_set_current_win(require("snacks").zen.win.win)
+  else
+    toggle_terminal()
+  end
 end
 
 ---@type LazySpec
@@ -62,11 +95,15 @@ return {
     mappings = {
       -- Delete never touches the clipboard. `y` copies, `X` cuts, `d`/`c`/`x` just remove.
       t = {
-        ["<A-w>"] = { "<C-\\><C-n><C-w>w", desc = "Switch to the other window" },
+        ["<A-w>"] = { switch_window, desc = "Switch to the other window" },
+        ["<F7>"] = { toggle_terminal, desc = "Toggle terminal" },
+        ["<C-'>"] = { toggle_terminal, desc = "Toggle terminal" },
       },
       n = {
         ["<Leader>bc"] = { close_other_files, desc = "Close all other files" },
-        ["<A-w>"] = { "<C-w>w", desc = "Switch to the other window" },
+        ["<A-w>"] = { switch_window, desc = "Switch to the other window" },
+        ["<F7>"] = { toggle_terminal, desc = "Toggle terminal" },
+        ["<C-'>"] = { toggle_terminal, desc = "Toggle terminal" },
         ["<A-o>"] = { "]<Space>", remap = true, desc = "Empty line below" },
         ["<A-O>"] = { "[<Space>", remap = true, desc = "Empty line above" },
         ["d"] = { '"_d', desc = "Delete (keep clipboard)" },
@@ -113,7 +150,21 @@ return {
         ["<BS>"] = { "<C-^>", desc = "Last buffer" },
       },
       i = {
-        ["<A-w>"] = { "<Esc><C-w>w", desc = "Switch to the other window" },
+        ["<A-w>"] = { switch_window, desc = "Switch to the other window" },
+        ["<F7>"] = {
+          function()
+            vim.cmd "stopinsert"
+            toggle_terminal()
+          end,
+          desc = "Toggle terminal",
+        },
+        ["<C-'>"] = {
+          function()
+            vim.cmd "stopinsert"
+            toggle_terminal()
+          end,
+          desc = "Toggle terminal",
+        },
         ["<A-o>"] = { "<C-o>]<Space>", remap = true, desc = "Empty line below" },
         ["<A-O>"] = { "<C-o>[<Space>", remap = true, desc = "Empty line above" },
         -- Stay in insert mode for the common jumps
@@ -138,7 +189,7 @@ return {
         ["<A-k>"] = { "<Cmd>m .-2<CR><C-o>==", desc = "Move line up" },
       },
       x = {
-        ["<A-w>"] = { "<Esc><C-w>w", desc = "Switch to the other window" },
+        ["<A-w>"] = { switch_window, desc = "Switch to the other window" },
         -- Shift is often still held right after `V`: without these, `K` ran a
         -- manual lookup on the selection and `J` joined the selected lines
         ["J"] = { "j", desc = "Extend selection down" },

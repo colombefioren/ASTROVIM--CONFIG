@@ -24,7 +24,15 @@ return {
               return
             end
 
-            vim.cmd("botright split | terminal " .. command)
+            local ok, snacks = pcall(require, "snacks")
+            if ok and snacks.zen.win and snacks.zen.win:valid() then
+              -- a split would open hidden behind the zen window
+              require("toggleterm.terminal").Terminal
+                :new({ cmd = command, direction = "float", close_on_exit = false })
+                :toggle()
+            else
+              vim.cmd("botright split | terminal " .. command)
+            end
           end,
           desc = "Run current file",
         },
