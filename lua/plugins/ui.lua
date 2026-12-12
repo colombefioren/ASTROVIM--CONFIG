@@ -9,7 +9,12 @@ return {
     event = "VeryLazy",
     opts = {
       smear_between_buffers = true,
-      smear_insert_mode = true,
+      -- Smearing while typing replaced the cursor with a thin underline and lagged,
+      -- so only animate real jumps.
+      smear_insert_mode = false,
+      smear_to_cmd = false,
+      min_horizontal_distance_smear = 4,
+      min_vertical_distance_smear = 2,
       stiffness = 0.8,
       trailing_stiffness = 0.5,
       distance_stop_animating = 0.5,
