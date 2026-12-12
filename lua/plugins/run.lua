@@ -17,6 +17,18 @@ return {
               java = "java " .. vim.fn.shellescape(file),
             }
 
+            -- run the .NET project that owns the file, from its own folder
+            local project_dir
+            if ft == "cs" then
+              project_dir = vim.fs.root(file, function(name) return name:match "%.csproj$" ~= nil end)
+                or vim.fs.root(file, function(name) return name:match "%.slnx?$" ~= nil end)
+              if not project_dir then
+                vim.notify("No .csproj or .sln found above this file", vim.log.levels.WARN)
+                return
+              end
+              commands.cs = "dotnet run"
+            end
+
             local command = commands[ft]
 
             if not command then
@@ -31,7 +43,11 @@ return {
                 :new({ cmd = command, direction = "float", close_on_exit = false })
                 :toggle()
             else
-              vim.cmd("botright split | terminal " .. command)
+              vim.cmd(
+                "botright split | terminal "
+                  .. (project_dir and ("cd " .. vim.fn.shellescape(project_dir) .. " && ") or "")
+                  .. command
+              )
             end
           end,
           desc = "Run current file",
