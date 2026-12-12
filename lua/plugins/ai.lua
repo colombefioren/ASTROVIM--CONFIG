@@ -48,6 +48,21 @@ return {
             adapter = "freeinference",
           },
         },
+        display = {
+          chat = {
+            start_in_insert_mode = true,
+            show_header_separator = false,
+            separator = "─",
+            show_token_count = false,
+            intro_message = "",
+            window = {
+              layout = "float",
+            },
+          },
+          input = {
+            title = "  CodeCompanion",
+          },
+        },
       }
     end,
   },
