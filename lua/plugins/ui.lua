@@ -40,6 +40,18 @@ return {
       line_opacity = 0.12,
       set_number = true,
     },
+    config = function(_, opts)
+      require("modes").setup(opts)
+      -- modes.nvim swaps the selection colour for a faint tint of its own that is
+      -- almost invisible on a transparent background. Keep the theme's selection.
+      local function keep_theme_selection()
+        for _, group in ipairs { "ModesVisualVisual", "ModesSelectVisual", "ModesReplaceVisual" } do
+          vim.api.nvim_set_hl(0, group, { link = "Visual" })
+        end
+      end
+      keep_theme_selection()
+      vim.api.nvim_create_autocmd("ColorScheme", { callback = keep_theme_selection })
+    end,
   },
 
   -- command line and messages as floating popups with icons
