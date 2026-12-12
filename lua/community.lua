@@ -21,5 +21,4 @@ return {
   { import = "astrocommunity.scrolling.satellite-nvim" },
   { import = "astrocommunity.bars-and-lines.vim-illuminate" },
   { import = "astrocommunity.editing-support.nvim-treesitter-context" },
-  { import = "astrocommunity.split-and-window.colorful-winsep-nvim" },
 }
