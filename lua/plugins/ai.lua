@@ -54,9 +54,16 @@ return {
             show_header_separator = false,
             separator = "─",
             show_token_count = false,
+            show_settings = false,
+            show_context = false,
+            fold_context = false,
+            show_reasoning = true,
             intro_message = "",
             window = {
-              layout = "float",
+              layout = "vertical",
+              position = "right",
+              full_height = true,
+              width = 0.35,
             },
           },
           input = {
