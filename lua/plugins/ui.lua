@@ -56,6 +56,29 @@ return {
       end
       keep_theme_selection()
       vim.api.nvim_create_autocmd("ColorScheme", { callback = keep_theme_selection })
+
+      -- modes.nvim redraws as soon as the mode becomes normal. The picker preview runs
+      -- `:normal` while you type, which flips the mode for an instant, and redrawing
+      -- right then pulls the prompt cursor back a column ("beta" came out as "etab").
+      -- Wait a tick and only reset when normal mode is really on.
+      for _, autocmd in ipairs(vim.api.nvim_get_autocmds { event = "ModeChanged", pattern = "*:n" }) do
+        local reset = autocmd.callback
+        if type(reset) == "function" and debug.getinfo(reset, "S").source:find("modes.nvim", 1, true) then
+          vim.api.nvim_del_autocmd(autocmd.id)
+          vim.api.nvim_create_autocmd("ModeChanged", {
+            pattern = { "*:n", "*:ni*" },
+            desc = "Reset mode colours once normal mode has settled",
+            callback = function()
+              local win = vim.api.nvim_get_current_win()
+              vim.schedule(function()
+                if vim.api.nvim_win_is_valid(win) and vim.api.nvim_get_mode().mode:match "^n" then
+                  vim.api.nvim_win_call(win, function() reset() end)
+                end
+              end)
+            end,
+          })
+        end
+      end
     end,
   },
 
