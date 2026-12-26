@@ -10,13 +10,15 @@ return {
         italic_comments = true,
         disable_nvimtree_bg = true,
       }
+
+      vim.cmd.colorscheme "vscode"
     end,
   },
 
   {
     "AstroNvim/astroui",
     opts = {
-      colorscheme = "astrolight",
+      colorscheme = "vscode",
     },
   },
 }

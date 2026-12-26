@@ -1,5 +1,5 @@
 -- Eye candy. None of it sets colours of its own: everything follows the current
--- colorscheme, so the theme stays as it is.
+-- colorscheme (vscode), so the theme stays as it is.
 
 ---@type LazySpec
 return {
