@@ -1,8 +1,12 @@
 -- lua/polish.lua
 vim.api.nvim_create_autocmd("ColorScheme", {
   callback = function()
-    for _, grp in ipairs { "Normal", "NormalNC", "NormalFloat", "SignColumn", "EndOfBuffer" } do
-      vim.api.nvim_set_hl(0, grp, { bg = "none" })
+    -- Only dark themes go transparent: a light theme needs its own background,
+    -- or its dark text lands on the dark terminal.
+    if vim.o.background == "dark" then
+      for _, grp in ipairs { "Normal", "NormalNC", "NormalFloat", "SignColumn", "EndOfBuffer" } do
+        vim.api.nvim_set_hl(0, grp, { bg = "none" })
+      end
     end
 
     -- CodeCompanion chat: soften the markdown role headers and separators into
